@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vault Mines</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="index.html" aria-label="Vault Mines home">
+      <span class="brand-mark"></span>
+      <span>Vault Mines</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#play">Play</a>
+      <a href="#progress">Progress</a>
+      <a href="#strategy">Strategy</a>
+      <a href="#history">History</a>
+    </nav>
+
+    <button class="ghost-button small" id="resetAllButton" type="button">Reset</button>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Precision risk game</p>
+        <h1>Mines, rebuilt as a complete progression game.</h1>
+        <p>
+          Choose your risk, reveal safe tiles, climb multipliers, finish missions,
+          unlock stages, and test betting systems in a clean browser-only game.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#play">Start playing</a>
+          <button class="secondary-button" id="openBankButton" type="button">Manage balance</button>
+        </div>
+      </div>
+
+      <aside class="hero-panel reveal">
+        <div class="stat-line">
+          <span>Balance</span>
+          <strong id="heroBalance">0</strong>
+        </div>
+        <div class="stat-line">
+          <span>Level</span>
+          <strong id="heroLevel">1</strong>
+        </div>
+        <div class="stat-line">
+          <span>Best Cashout</span>
+          <strong id="heroBestCashout">0</strong>
+        </div>
+      </aside>
+    </section>
+
+    <section class="dashboard-grid" id="play">
+      <aside class="control-panel reveal">
+        <div class="panel-heading">
+          <p class="eyebrow">Game setup</p>
+          <h2>Build your round</h2>
+        </div>
+
+        <label class="field">
+          <span>Bet amount</span>
+          <input id="betInput" type="number" min="1" step="1" value="25">
+        </label>
+
+        <label class="field">
+          <span>Board size</span>
+          <select id="sizeSelect">
+            <option value="25">5 × 5 Classic</option>
+            <option value="36">6 × 6 Expanded</option>
+            <option value="49">7 × 7 Marathon</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Mines</span>
+          <input id="mineInput" type="range" min="3" max="18" value="5">
+          <b id="mineValue">5</b>
+        </label>
+
+        <div class="button-grid">
+          <button class="primary-button" id="startRoundButton" type="button">Start round</button>
+          <button class="secondary-button" id="cashoutButton" type="button" disabled>Cash out</button>
+        </div>
+
+        <div class="quick-actions">
+          <button type="button" data-bet="10">10</button>
+          <button type="button" data-bet="25">25</button>
+          <button type="button" data-bet="50">50</button>
+          <button type="button" data-bet="100">100</button>
+          <button type="button" id="halfBetButton">Half</button>
+          <button type="button" id="doubleBetButton">Double</button>
+        </div>
+
+        <div class="round-summary">
+          <div><span>Multiplier</span><strong id="currentMultiplier">1.00x</strong></div>
+          <div><span>Potential Win</span><strong id="potentialWin">0</strong></div>
+          <div><span>Safe Reveals</span><strong id="safeReveals">0</strong></div>
+        </div>
+      </aside>
+
+      <section class="game-panel reveal">
+        <div class="game-topbar">
+          <div>
+            <p class="eyebrow">Active board</p>
+            <h2 id="roundTitle">Ready</h2>
+          </div>
+          <div class="risk-meter">
+            <span>Risk</span>
+            <b id="riskLabel">Balanced</b>
+          </div>
+        </div>
+
+        <div class="mines-board board-25" id="minesBoard" aria-label="Mines board"></div>
+
+        <div class="message-card" id="gameMessage">
+          Set a bet, choose mines, and start a round.
+        </div>
+      </section>
+    </section>
+
+    <section class="section-grid" id="progress">
+      <div class="card reveal">
+        <p class="eyebrow">Challenge road</p>
+        <h2>Stage targets</h2>
+        <div class="stage-track" id="stageTrack"></div>
+      </div>
+
+      <div class="card reveal">
+        <p class="eyebrow">Missions</p>
+        <h2>Active goals</h2>
+        <div class="mission-list" id="missionList"></div>
+      </div>
+    </section>
+
+    <section class="section-grid" id="strategy">
+      <div class="card reveal">
+        <p class="eyebrow">Strategy tester</p>
+        <h2>Run a betting system</h2>
+        <div class="strategy-grid">
+          <label class="field">
+            <span>Rounds</span>
+            <input id="simRounds" type="number" min="10" max="5000" value="250">
+          </label>
+          <label class="field">
+            <span>Base bet</span>
+            <input id="simBet" type="number" min="1" value="25">
+          </label>
+          <label class="field">
+            <span>Mines</span>
+            <input id="simMines" type="number" min="1" max="24" value="5">
+          </label>
+          <label class="field">
+            <span>Cash after safe tiles</span>
+            <input id="simSafeTiles" type="number" min="1" max="20" value="3">
+          </label>
+          <label class="field">
+            <span>System</span>
+            <select id="simSystem">
+              <option value="flat">Flat bet</option>
+              <option value="press">Press after win</option>
+              <option value="recover">Recover after loss</option>
+            </select>
+          </label>
+        </div>
+        <button class="primary-button" id="runSimulationButton" type="button">Run test</button>
+        <div class="simulation-result" id="simulationResult">No test has been run yet.</div>
+      </div>
+
+      <div class="card reveal">
+        <p class="eyebrow">Statistics</p>
+        <h2>Performance</h2>
+        <div class="stats-grid" id="statsGrid"></div>
+      </div>
+    </section>
+
+    <section class="card wide-card reveal" id="history">
+      <div class="panel-heading split-heading">
+        <div>
+          <p class="eyebrow">Record book</p>
+          <h2>Recent rounds and completed challenges</h2>
+        </div>
+        <button class="ghost-button small" id="exportButton" type="button">Export save</button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </main>
+
+  <dialog class="modal" id="bankModal">
+    <form method="dialog" class="modal-card">
+      <h2>Balance setup</h2>
+      <p>Start a fresh challenge with a clean balance. Current local progress will be replaced.</p>
+      <label class="field">
+        <span>Starting balance</span>
+        <input id="newBalanceInput" type="number" min="50" step="50" value="1000">
+      </label>
+      <div class="button-grid">
+        <button class="primary-button" id="newChallengeButton" type="button">Start new challenge</button>
+        <button class="secondary-button" value="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="assets/js/core/storage.js"></script>
+  <script src="assets/js/core/navigation.js"></script>
+  <script src="assets/js/game/mines.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
